@@ -12,35 +12,17 @@ class MajorController extends Controller
      */
     public function index()
     {
-        return view('pages.jurusan');
+        $jurusan = Major::all();
+        return view('pages.jurusan.jurusan', compact('jurusan'));
     }
 
-    public function jadwal()
-    {
-        return view('pages.jadwal');
-    }
-
-    public function kelas()
-    {
-        return view('pages.kelas');
-    }
-
-    public function guru()
-    {
-        return view('pages.guru');
-    }
-
-    public function murid()
-    {
-        return view('pages.murid');
-    }
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('pages.jurusan.jurusan-tambah');
     }
 
     /**
@@ -48,7 +30,16 @@ class MajorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        request()->validate([
+            'nama_jurusan' => 'required',
+        ]);
+
+        Major::create([
+            'nama_jurusan' => $request->nama_jurusan,
+        ]);
+
+        return redirect('/jurusan')->with
+        ('success', 'Data Berhasil Ditambahkan');
     }
 
     /**
@@ -64,7 +55,7 @@ class MajorController extends Controller
      */
     public function edit(Major $major)
     {
-        //
+        return view('pages.jurusan.jurusan-edit', compact('major'));
     }
 
     /**
@@ -72,7 +63,15 @@ class MajorController extends Controller
      */
     public function update(Request $request, Major $major)
     {
-        //
+        $request->validate([
+            'nama_jurusan' => 'required',
+        ]);
+
+        $major->update([
+            'nama_jurusan' => $request->nama_jurusan,
+        ]);
+
+        return redirect('/jurusan')->with('success', 'Data Berhasil Diubah');
     }
 
     /**
@@ -80,6 +79,8 @@ class MajorController extends Controller
      */
     public function destroy(Major $major)
     {
-        //
+        $major->delete();
+
+        return redirect('/jurusan')->with('success', 'Data Berhasil Dihapus');
     }
 }

@@ -14,4 +14,5 @@ class Major extends Model
 
     protected $guarded = ['id'];
 
+
 }
