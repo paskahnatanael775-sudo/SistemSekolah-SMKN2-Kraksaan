@@ -30,9 +30,11 @@ Route::get('/jadwal', function () {
 Route::get('/jadwal', [ScheduleController::class, 'index']);
 Route::get('/jadwal/tambah', [ScheduleController::class, 'create']);
 Route::post('/jadwal', [ScheduleController::class, 'store']);
-Route::get('/jadwal/edit/{schedule}', [ScheduleController::class, 'edit']);
-Route::put('/jadwal/edit/{schedule}', [ScheduleController::class, 'update']);
-Route::delete('/jadwal/{schedule}', [ScheduleController::class, 'destroy']);
+
+Route::get('/jadwal/edit/{jadwal}', [ScheduleController::class, 'edit']);
+Route::put('/jadwal/edit/{jadwal}', [ScheduleController::class, 'update']);
+
+Route::delete('/jadwal/{jadwal}', [ScheduleController::class, 'destroy']);
 
 // endjadwal
 
@@ -44,9 +46,11 @@ Route::get('/kelas', function () {
 Route::get('/kelas', [ClassController::class, 'index']);
 Route::get('/kelas/tambah', [ClassController::class, 'create']);
 Route::post('/kelas', [ClassController::class, 'store']);
-Route::get('/kelas/edit/{class_migration}', [ClassController::class, 'edit']);
-Route::put('/kelas/edit/{class_migration}', [ClassController::class, 'update']);
-Route::delete('/kelas/{class_migration}', [ClassController::class, 'destroy']);
+
+Route::get('/kelas/edit/{kelas}', [ClassController::class, 'edit']);
+Route::put('/kelas/edit/{kelas}', [ClassController::class, 'update']);
+
+Route::delete('/kelas/{kelas}', [ClassController::class, 'destroy']);
 //endkelas
 
 //guru

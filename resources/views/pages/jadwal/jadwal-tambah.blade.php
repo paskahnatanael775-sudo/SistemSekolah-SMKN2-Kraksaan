@@ -10,10 +10,18 @@
                     <h5 class="mb-0">Tambah Jadwal</h5>
                 </div>
                 <div class="card-body">
-                    <form action="" method="POST">
+                    <form action="/jadwal" method="POST">
+                        @csrf
                         <div class="mb-3">
-                            <label class="form-label" for="nama_jadwal">Nama Jadwal</label>
-                            <input type="text" class="form-control" id="nama_jadwal" placeholder="Masukan Nama Jadwal">
+                            <label class="form-label" for="jadwal">Nama Jadwal</label>
+                            <input type="text" class="form-control" 
+                            id="jadwal"
+                            name="jadwal"
+                            value="{{ old('jadwal') }}" 
+                            placeholder="Masukan Nama Jadwal" />
+                            @error('jadwal')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="d-flex gap-2 justify-content-end">
                             <a href="/jadwal" class="btn btn-primary">Batal</a>

@@ -2,6 +2,12 @@
 
 @section('content')
 <div class="table-card-custom">
+
+  @if (session('success'))
+    <div class="alert alert-success">
+      {{ session('success') }}
+    </div>
+  @endif
       <!-- Header Controls -->
       <div class="table-header-control">
         <!-- Search bar -->
@@ -22,33 +28,34 @@
           <thead>
             <tr>
               <th>ID</th>
-              <th>Jadwal</th>
+              <th>Nama Jadwal</th>
               <th>Aksi</th>
             </tr>
           </thead>
           <!-- Table Body -->
           <tbody class="table-border-bottom-0">
-            @forelse (range(1, 5) as $jadwal)
+            @forelse ($jadwal as $jadwal)
               <tr>
-                <td>{{ $jadwal }}</td>
-                <td>Paskah</td>
+                <td>{{ $jadwal->id }}</td>
+                <td>{{ $jadwal->jadwal }}</td>
                 <td>
                     <!--Edit Function Start-->
-                    <a href="/jadwal/edit" class="btn btn-warning">Edit</a>
+                    <a href="/jadwal/edit/{{ $jadwal->id }}" class="btn btn-warning">Edit</a>
                     <!--Edit Function End-->
                     <!--Delete Function Start-->
                     <button type="button" class="btn btn-danger" data-bs-toggle="modal" 
-                    data-bs-target="#hapusModalJadwal">Hapus</button>
+                    data-bs-target="#hapusModalJadwal{{ $jadwal->id }}">Hapus</button>
                     <!--Delete Function End-->
                 </td>
               </tr>
+            @include('components.modals.jadwal-hapus')
             @empty
               <tr>
                 <td colspan="3" class="text-center">No data available</td>
               </tr>
             @endforelse
             <!-- Table Body End -->
-             @include('components.modals.jadwal-hapus')
+
           </tbody>
         </table>
       </div>
